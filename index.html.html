@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#009246">
+    <title>Zamówienia Win Włoskich</title>
+    <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiWmFtw7N3aWVuaWEgV2luIFfFgm9za2ljaCIsInNob3J0X25hbWUiOiJXaW5hIiwic3RhcnRfdXJsIjoiLiIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiYmFja2dyb3VuZF9jb2xvciI6IiNmZmZmZmYiLCJ0aGVtZV9jb2xvciI6IiMwMDkyNDYiLCJpY29ucyI6W3sic3JjIjoiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M015NXZjbWN2TWpBd01DOXpkbWNpSUhkcFpIUm9QU0l4T1RJaUlHaGxhV2RvZEQwaU1Ua3lJajQ4Y21WamRDQjNhV1IwYUQwaU1Ua3lJaUJvWldsbmFIUTlJakU1TWlJZ1ptbHNiRDBpSXpBd09USTBOaUl2UGp3dmMzWm5QZz09Iiwic2l6ZXMiOiIxOTJ4MTkyIiwidHlwZSI6ImltYWdlL3N2Zyt4bWwifV19">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #009246 0%, #ffffff 50%, #ce2b37 100%);
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(90deg, #009246 0%, #ffffff 50%, #ce2b37 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            color: #333;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f5f5f5;
+            border-bottom: 3px solid #009246;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            background: #e0e0e0;
+            border: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            background: white;
+            color: #009246;
+            border-bottom: 3px solid #009246;
+        }
+
+        .tab:hover {
+            background: #d0d0d0;
+        }
+
+        .content {
+            padding: 20px;
+            min-height: 400px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #009246;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #009246;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+
+        .btn-primary {
+            background: #009246;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #007a3a;
+        }
+
+        .btn-secondary {
+            background: #ce2b37;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #b02530;
+        }
+
+        .btn-edit {
+            background: #ffa500;
+            color: white;
+            padding: 8px 16px;
+            font-size: 12px;
+        }
+
+        .btn-delete {
+            background: #ce2b37;
+            color: white;
+            padding: 8px 16px;
+            font-size: 12px;
+        }
+
+        .list-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #009246;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .list-item:hover {
+            background: #f0f0f0;
+        }
+
+        .list-item-info {
+            flex: 1;
+        }
+
+        .list-item-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .order-item {
+            background: white;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .order-section {
+            background: #f5f5f5;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 2px solid #009246;
+        }
+
+        .wine-selector {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 10px;
+            align-items: end;
+            margin-bottom: 10px;
+        }
+
+        .report-section {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+
+        .report-header {
+            background: linear-gradient(90deg, #009246 0%, #ffffff 50%, #ce2b37 100%);
+            padding: 15px;
+            border-radius: 8px 8px 0 0;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .report-item {
+            display: grid;
+            grid-template-columns: 3fr 1fr 1fr;
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .report-item:nth-child(even) {
+            background: #f5f5f5;
+        }
+
+        .report-item strong {
+            color: #009246;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .header, .tabs, .btn {
+                display: none;
+            }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            font-size: 20px;
+            font-weight: bold;
+            color: #009246;
+            margin-bottom: 20px;
+        }
+
+        .quantity-display {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .report-controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .report-control-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .value-highlight {
+            background: linear-gradient(90deg, #009246 0%, #ffffff 50%, #ce2b37 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+            margin: 15px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        /* STYLE DLA PROSTEJ LISTY ZAKUPÓW */
+        .simple-shopping-list-container {
+            margin-top: 20px;
+            border: 2px solid #009246;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .simple-shopping-list-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            background: white;
+            transition: all 0.3s;
+        }
+
+        .simple-shopping-list-item:hover {
+            background: #f9f9f9;
+        }
+
+        .simple-shopping-list-item.checked {
+            background: #e8f5e8;
+            opacity: 0.7;
+        }
+
+        .simple-shopping-list-checkbox {
+            margin-right: 15px;
+            transform: scale(1.3);
+            cursor: pointer;
+        }
+
+        .simple-shopping-item-content {
+            flex: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .simple-shopping-item-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .simple-shopping-item-name.checked {
+            text-decoration: line-through;
+            color: #888;
+        }
+
+        .simple-shopping-item-quantity {
+            font-size: 14px;
+            color: #ce2b37;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .simple-shopping-list-summary {
+            background: linear-gradient(90deg, #009246 0%, #ffffff 50%, #ce2b37 100%);
+            padding: 12px 15px;
+            color: white;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .simple-shopping-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .simple-shopping-stats {
+            display: flex;
+            justify-content: space-between;
+            background: white;
+            padding: 10px 15px;
+            border: 2px solid #009246;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 0 10px;
+        }
+
+        .stat-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ce2b37;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🍷 System Zamówień Win Włoskich 🇮🇹</h1>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showSection('clients')">Klienci</button>
+            <button class="tab" onclick="showSection('wines')">Wina</button>
+            <button class="tab" onclick="showSection('orders')">Zamówienia</button>
+            <button class="tab" onclick="showSection('reports')">Raporty</button>
+            <button class="tab" onclick="showSection('simpleShoppingList')">Lista Zakupów</button>
+        </div>
+
+        <div class="content">
+            <!-- KLIENCI -->
+            <div id="clients" class="section active">
+                <h2 style="color: #009246; margin-bottom: 20px;">Zarządzanie Klientami</h2>
+                <div class="form-group">
+                    <label>Nazwa Klienta</label>
+                    <input type="text" id="clientName" placeholder="Wprowadź nazwę klienta">
+                </div>
+                <div class="form-group">
+                    <label>Telefon</label>
+                    <input type="text" id="clientPhone" placeholder="Numer telefonu">
+                </div>
+                <div class="form-group">
+                    <label>Miejscowość</label>
+                    <input type="text" id="clientCity" placeholder="Miejscowość klienta">
+                </div>
+                <button class="btn btn-primary" onclick="addClient()">Dodaj Klienta</button>
+                <div id="clientsList" style="margin-top: 30px;"></div>
+            </div>
+
+            <!-- WINA -->
+            <div id="wines" class="section">
+                <h2 style="color: #009246; margin-bottom: 20px;">Zarządzanie Winami</h2>
+                <div class="form-group">
+                    <label>Nazwa Wina</label>
+                    <input type="text" id="wineName" placeholder="Np. Chianti Classico">
+                </div>
+                <div class="form-group">
+                    <label>Producent</label>
+                    <input type="text" id="wineProducer" placeholder="Nazwa producenta">
+                </div>
+                <div class="form-group">
+                    <label>Rocznik</label>
+                    <input type="text" id="wineYear" placeholder="Np. 2020">
+                </div>
+                <div class="form-group">
+                    <label>Cena</label>
+                    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 10px;">
+                        <input type="number" id="winePrice" placeholder="0.00" step="0.01">
+                        <select id="winePriceType">
+                            <option value="bottle">za butelkę</option>
+                            <option value="carton">za karton (6 szt.)</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="addWine()">Dodaj Wino</button>
+                <div id="winesList" style="margin-top: 30px;"></div>
+            </div>
+
+            <!-- ZAMÓWIENIA -->
+            <div id="orders" class="section">
+                <h2 style="color: #009246; margin-bottom: 20px;">Nowe Zamówienie</h2>
+                <div class="form-group">
+                    <label>Wybierz Klienta</label>
+                    <select id="orderClient">
+                        <option value="">-- Wybierz klienta --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Data Zamówienia</label>
+                    <input type="date" id="orderDate">
+                </div>
+                
+                <div class="order-section">
+                    <h3 style="color: #ce2b37; margin-bottom: 15px;">Pozycje Zamówienia</h3>
+                    <div id="orderItems"></div>
+                    <div class="wine-selector">
+                        <select id="orderWine">
+                            <option value="">-- Wybierz wino --</option>
+                        </select>
+                        <input type="number" id="orderBottles" placeholder="Butelki" min="0" value="0">
+                        <input type="number" id="orderCartons" placeholder="Kartony (x6)" min="0" value="0">
+                        <button class="btn btn-primary" onclick="addOrderItem()">+</button>
+                    </div>
+                    <div class="quantity-display" id="totalQuantity"></div>
+                </div>
+
+                <button class="btn btn-primary" onclick="saveOrder()">Zapisz Zamówienie</button>
+                
+                <h2 style="color: #009246; margin-top: 40px; margin-bottom: 20px;">Lista Zamówień</h2>
+                <div id="ordersList"></div>
+            </div>
+
+            <!-- RAPORTY -->
+            <div id="reports" class="section">
+                <h2 style="color: #009246; margin-bottom: 20px;">Raporty Zamówień</h2>
+                
+                <div class="report-controls">
+                    <div class="report-control-group">
+                        <label>Filtruj według klienta</label>
+                        <select id="reportClientFilter">
+                            <option value="all">Wszyscy klienci</option>
+                        </select>
+                    </div>
+                    <div class="report-control-group">
+                        <label>Sortuj według</label>
+                        <select id="reportSortBy">
+                            <option value="wineName">Nazwa wina</option>
+                            <option value="totalBottles">Ilość butelek</option>
+                            <option value="clientName">Nazwa klienta</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" onclick="generateReport()">Generuj Raport Win</button>
+                <button class="btn btn-secondary" onclick="printCustomerOrders()">Drukuj Zamówienia Klientów</button>
+                <div id="reportContent"></div>
+            </div>
+
+            <!-- PROSTA LISTA ZAKUPÓW -->
+            <div id="simpleShoppingList" class="section">
+                <h2 style="color: #009246; margin-bottom: 20px;">📋 Lista Zakupów Wszystkich Win</h2>
+                
+                <div class="simple-shopping-controls">
+                    <button class="btn btn-primary" onclick="generateSimpleShoppingList()">
+                        🔄 Odśwież Listę
+                    </button>
+                    <button class="btn btn-secondary" onclick="markAllSimplePurchased()">
+                        ✓ Zaznacz Wszystkie
+                    </button>
+                    <button class="btn btn-secondary" onclick="clearAllSimplePurchased()">
+                        🗑️ Wyczyść Zaznaczenia
+                    </button>
+                    <button class="btn btn-primary" onclick="printSimpleShoppingList()">
+                        🖨️ Drukuj
+                    </button>
+                </div>
+
+                <div id="simpleShoppingStats" class="simple-shopping-stats">
+                    <!-- Statystyki będą tutaj -->
+                </div>
+
+                <div id="simpleShoppingListContent">
+                    <!-- Lista zakupów będzie tutaj -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Edycji Klienta -->
+    <div id="editClientModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">Edytuj Klienta</div>
+            <div class="form-group">
+                <label>Nazwa Klienta</label>
+                <input type="text" id="editClientName">
+            </div>
+            <div class="form-group">
+                <label>Telefon</label>
+                <input type="text" id="editClientPhone">
+            </div>
+            <div class="form-group">
+                <label>Miejscowość</label>
+                <input type="text" id="editClientCity">
+            </div>
+            <button class="btn btn-primary" onclick="saveClientEdit()">Zapisz</button>
+            <button class="btn btn-secondary" onclick="closeModal('editClientModal')">Anuluj</button>
+        </div>
+    </div>
+
+    <!-- Modal Edycji Wina -->
+    <div id="editWineModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">Edytuj Wino</div>
+            <div class="form-group">
+                <label>Nazwa Wina</label>
+                    <input type="text" id="editWineName">
+                </div>
+                <div class="form-group">
+                    <label>Producent</label>
+                    <input type="text" id="editWineProducer">
+                </div>
+                <div class="form-group">
+                    <label>Rocznik</label>
+                    <input type="text" id="editWineYear">
+                </div>
+                <div class="form-group">
+                    <label>Cena</label>
+                    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 10px;">
+                        <input type="number" id="editWinePrice" step="0.01">
+                        <select id="editWinePriceType">
+                            <option value="bottle">za butelkę</option>
+                            <option value="carton">za karton (6 szt.)</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="saveWineEdit()">Zapisz</button>
+                <button class="btn btn-secondary" onclick="closeModal('editWineModal')">Anuluj</button>
+            </div>
+        </div>
+
+        <!-- Modal Edycji Zamówienia -->
+        <div id="editOrderModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">Edytuj Zamówienie</div>
+                <div class="form-group">
+                    <label>Klient</label>
+                    <input type="text" id="editOrderClient" disabled>
+                </div>
+                <div class="form-group">
+                    <label>Data</label>
+                    <input type="date" id="editOrderDate">
+                </div>
+                <div class="order-section">
+                    <h3 style="color: #ce2b37; margin-bottom: 15px;">Pozycje</h3>
+                    <div id="editOrderItems"></div>
+                    <div class="wine-selector">
+                        <select id="editOrderWine">
+                            <option value="">-- Wybierz wino --</option>
+                        </select>
+                        <input type="number" id="editOrderBottles" placeholder="Butelki" min="0" value="0">
+                        <input type="number" id="editOrderCartons" placeholder="Kartony (x6)" min="0" value="0">
+                        <button class="btn btn-primary" onclick="addEditOrderItem()">+</button>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="saveOrderEdit()">Zapisz</button>
+                <button class="btn btn-secondary" onclick="closeModal('editOrderModal')">Anuluj</button>
+            </div>
+        </div>
+
+    <script>
+        // Inicjalizacja danych
+        let clients = [];
+        let wines = [];
+        let orders = [];
+        let currentOrderItems = [];
+        let editingClientId = null;
+        let editingWineId = null;
+        let editingOrderId = null;
+        let editOrderItems = [];
+        let simplePurchasedWines = {};
+
+        // Wczytanie danych z pamięci
+        function loadData() {
+            try {
+                const savedClients = localStorage.getItem('clients');
+                const savedWines = localStorage.getItem('wines');
+                const savedOrders = localStorage.getItem('orders');
+                const savedSimplePurchased = localStorage.getItem('simplePurchasedWines');
+                
+                if (savedClients) clients = JSON.parse(savedClients);
+                if (savedWines) wines = JSON.parse(savedWines);
+                if (savedOrders) orders = JSON.parse(savedOrders);
+                if (savedSimplePurchased) simplePurchasedWines = JSON.parse(savedSimplePurchased);
+            } catch (e) {
+                console.error('Błąd wczytywania danych:', e);
+                clients = [];
+                wines = [];
+                orders = [];
+                simplePurchasedWines = {};
+            }
+            
+            displayClients();
+            displayWines();
+            displayOrders();
+            updateClientSelects();
+            updateWineSelects();
+            updateReportClientFilter();
+        }
+
+        // Zapisywanie danych
+        function saveData() {
+            try {
+                localStorage.setItem('clients', JSON.stringify(clients));
+                localStorage.setItem('wines', JSON.stringify(wines));
+                localStorage.setItem('orders', JSON.stringify(orders));
+                localStorage.setItem('simplePurchasedWines', JSON.stringify(simplePurchasedWines));
+            } catch (e) {
+                console.error('Błąd zapisywania danych:', e);
+                alert('Błąd podczas zapisywania danych');
+            }
+        }
+
+        // Nawigacja
+        function showSection(section) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(section).classList.add('active');
+            event.target.classList.add('active');
+            
+            if (section === 'simpleShoppingList') {
+                generateSimpleShoppingList();
+            }
+        }
+
+        // UPROSZCZONE DRUKOWANIE ZAMÓWIEŃ KLIENTÓW Z KWOTĄ DO ZAPŁATY
+        function printCustomerOrders() {
+            if (orders.length === 0) {
+                alert('Brak zamówień do wydrukowania');
+                return;
+            }
+
+            // Grupowanie zamówień według klientów
+            const ordersByClient = {};
+            
+            orders.forEach(order => {
+                if (!ordersByClient[order.clientId]) {
+                    ordersByClient[order.clientId] = {
+                        clientName: order.clientName,
+                        wines: {},
+                        totalValue: 0  // Dodajemy pole na łączną wartość
+                    };
+                }
+                
+                // Dodajemy wartość tego zamówienia do łącznej wartości klienta
+                ordersByClient[order.clientId].totalValue += order.totalValue || 0;
+                
+                // Dodaj wszystkie wina z tego zamówienia do klienta
+                order.items.forEach(item => {
+                    if (!ordersByClient[order.clientId].wines[item.wineId]) {
+                        ordersByClient[order.clientId].wines[item.wineId] = {
+                            name: item.wineName,
+                            totalBottles: 0,
+                            cartons: 0,
+                            bottles: 0
+                        };
+                    }
+                    
+                    ordersByClient[order.clientId].wines[item.wineId].totalBottles += item.totalBottles;
+                    ordersByClient[order.clientId].wines[item.wineId].cartons += item.cartons || 0;
+                    ordersByClient[order.clientId].wines[item.wineId].bottles += item.bottles || 0;
+                });
+            });
+
+            // Tworzenie HTML do druku - PROSTA WERSJA Z KWOTĄ
+            let printHtml = `
+                <!DOCTYPE html>
+                <html lang="pl">
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>Zamówienia Klientów - Wina Włoskie</title>
+                    <style>
+                        body { 
+                            font-family: Arial, sans-serif; 
+                            margin: 0;
+                            padding: 20px;
+                            color: #333;
+                            line-height: 1.6;
+                        }
+                        .print-header {
+                            text-align: center;
+                            margin-bottom: 30px;
+                            padding-bottom: 15px;
+                            border-bottom: 2px solid #009246;
+                        }
+                        .print-header h1 {
+                            color: #009246;
+                            margin: 0 0 10px 0;
+                            font-size: 24px;
+                        }
+                        .client-section {
+                            margin-bottom: 30px;
+                            page-break-inside: avoid;
+                        }
+                        .client-header {
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+                            margin-bottom: 10px;
+                            padding-bottom: 5px;
+                            border-bottom: 1px solid #ddd;
+                        }
+                        .client-name {
+                            font-size: 18px;
+                            font-weight: bold;
+                            color: #ce2b37;
+                        }
+                        .client-total {
+                            font-size: 16px;
+                            font-weight: bold;
+                            color: #009246;
+                            background: #f0f8f0;
+                            padding: 5px 15px;
+                            border-radius: 20px;
+                            border: 2px solid #009246;
+                        }
+                        .wine-list {
+                            margin-left: 20px;
+                        }
+                        .wine-item {
+                            margin-bottom: 8px;
+                            padding: 5px 0;
+                        }
+                        .wine-name {
+                            font-weight: bold;
+                            color: #009246;
+                        }
+                        .wine-quantity {
+                            margin-left: 10px;
+                            color: #666;
+                        }
+                        .footer {
+                            text-align: center;
+                            margin-top: 40px;
+                            padding-top: 20px;
+                            border-top: 1px solid #ddd;
+                            color: #666;
+                            font-size: 12px;
+                        }
+                        @media print {
+                            body { 
+                                padding: 15px;
+                                font-size: 14px;
+                            }
+                            .no-print { 
+                                display: none; 
+                            }
+                            .client-section {
+                                page-break-inside: avoid;
+                            }
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="print-header">
+                        <h1>🍷 ZAMÓWIENIA KLIENTÓW - WINA WŁOSKIE 🇮🇹</h1>
+                        <p>Data wydruku: ${new Date().toLocaleDateString('pl-PL')}</p>
+                    </div>
+            `;
+
+            // Przetwarzanie każdego klienta - PROSTA WERSJA Z KWOTĄ
+            Object.values(ordersByClient).forEach(clientData => {
+                printHtml += `
+                    <div class="client-section">
+                        <div class="client-header">
+                            <div class="client-name">👤 ${clientData.clientName}</div>
+                            <div class="client-total">${clientData.totalValue.toFixed(2)} PLN</div>
+                        </div>
+                        <div class="wine-list">
+                `;
+                
+                // Przetwarzanie win dla tego klienta
+                const wineList = Object.values(clientData.wines);
+                wineList.sort((a, b) => a.name.localeCompare(b.name, 'pl'));
+                
+                wineList.forEach(wine => {
+                    let quantityText = `${wine.totalBottles} but.`;
+                    if (wine.cartons > 0 && wine.bottles > 0) {
+                        quantityText += ` (${wine.cartons} kart. + ${wine.bottles} but.)`;
+                    } else if (wine.cartons > 0) {
+                        quantityText += ` (${wine.cartons} kart.)`;
+                    }
+                    
+                    printHtml += `
+                        <div class="wine-item">
+                            <span class="wine-name">${wine.name}</span>
+                            <span class="wine-quantity">${quantityText}</span>
+                        </div>
+                    `;
+                });
+                
+                printHtml += `
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Dodajemy całkowite podsumowanie
+            let totalAllValue = 0;
+            orders.forEach(order => {
+                if (order.totalValue) {
+                    totalAllValue += order.totalValue;
+                }
+            });
+
+            printHtml += `
+                <div class="footer">
+                    <p><strong>Łączna wartość wszystkich zamówień: ${totalAllValue.toFixed(2)} PLN</strong></p>
+                    <p>System Zamówień Win Włoskich | Wygenerowano: ${new Date().toLocaleDateString('pl-PL')}</p>
+                </div>
+                
+                <div class="no-print" style="text-align: center; margin-top: 30px;">
+                    <button onclick="window.print()" style="padding: 10px 20px; background: #009246; color: white; border: none; border-radius: 5px; cursor: pointer; margin-right: 10px;">🖨️ Drukuj</button>
+                    <button onclick="window.close()" style="padding: 10px 20px; background: #ce2b37; color: white; border: none; border-radius: 5px; cursor: pointer;">❌ Zamknij</button>
+                </div>
+            `;
+
+            printHtml += `</body></html>`;
+
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(printHtml);
+            printWindow.document.close();
+        }
+
+        // PROSTA LISTA ZAKUPÓW
+        function generateSimpleShoppingList() {
+            if (orders.length === 0) {
+                document.getElementById('simpleShoppingListContent').innerHTML = 
+                    '<div class="empty-state">Brak zamówień do wygenerowania listy zakupów.</div>';
+                document.getElementById('simpleShoppingStats').innerHTML = '';
+                return;
+            }
+
+            const wineSummary = {};
+            let totalWines = 0;
+            let totalBottles = 0;
+            let totalCartons = 0;
+            let totalPurchased = 0;
+
+            orders.forEach(order => {
+                order.items.forEach(item => {
+                    const wineId = item.wineId;
+                    
+                    if (!wineSummary[wineId]) {
+                        wineSummary[wineId] = {
+                            name: item.wineName,
+                            bottles: 0,
+                            cartons: 0,
+                            totalBottles: 0
+                        };
+                    }
+                    
+                    wineSummary[wineId].bottles += item.bottles || 0;
+                    wineSummary[wineId].cartons += item.cartons || 0;
+                    wineSummary[wineId].totalBottles += item.totalBottles || 0;
+                });
+            });
+
+            const wineList = Object.values(wineSummary);
+            wineList.sort((a, b) => a.name.localeCompare(b.name, 'pl'));
+
+            let html = '<div class="simple-shopping-list-container">';
+            
+            wineList.forEach((wine, index) => {
+                const wineId = Object.keys(wineSummary)[index];
+                const isPurchased = simplePurchasedWines[wineId] || false;
+                
+                if (isPurchased) totalPurchased++;
+                totalWines++;
+                totalBottles += wine.totalBottles;
+                totalCartons += wine.cartons;
+
+                let quantityText = '';
+                if (wine.cartons > 0 && wine.bottles > 0) {
+                    quantityText = `${wine.totalBottles} but. (${wine.cartons} kart. + ${wine.bottles} but.)`;
+                } else if (wine.cartons > 0) {
+                    quantityText = `${wine.totalBottles} but. (${wine.cartons} kart.)`;
+                } else {
+                    quantityText = `${wine.totalBottles} but.`;
+                }
+
+                html += `
+                    <div class="simple-shopping-list-item ${isPurchased ? 'checked' : ''}" id="simple_wine_${wineId}">
+                        <input type="checkbox" class="simple-shopping-list-checkbox" 
+                               ${isPurchased ? 'checked' : ''}
+                               onchange="toggleSimplePurchased('${wineId}', this.checked)">
+                        <div class="simple-shopping-item-content">
+                            <div class="simple-shopping-item-name ${isPurchased ? 'checked' : ''}">
+                                ${wine.name}
+                            </div>
+                            <div class="simple-shopping-item-quantity">
+                                ${quantityText}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            const remaining = totalWines - totalPurchased;
+            
+            html += `
+                <div class="simple-shopping-list-summary">
+                    <div>Łącznie: ${totalWines} win</div>
+                    <div>Zakupiono: ${totalPurchased}</div>
+                    <div>Pozostało: ${remaining}</div>
+                </div>
+            `;
+            
+            html += '</div>';
+            
+            document.getElementById('simpleShoppingListContent').innerHTML = html;
+
+            const statsHtml = `
+                <div class="stat-item">
+                    <div>WINA NA LIŚCIE</div>
+                    <div class="stat-value">${totalWines}</div>
+                </div>
+                <div class="stat-item">
+                    <div>BUTELKI RAZEM</div>
+                    <div class="stat-value">${totalBottles}</div>
+                </div>
+                <div class="stat-item">
+                    <div>KARTONY RAZEM</div>
+                    <div class="stat-value">${totalCartons}</div>
+                </div>
+                <div class="stat-item">
+                    <div>ZAKUPIONO</div>
+                    <div class="stat-value">${totalPurchased}/${totalWines}</div>
+                </div>
+            `;
+            
+            document.getElementById('simpleShoppingStats').innerHTML = statsHtml;
+        }
+
+        function toggleSimplePurchased(wineId, isChecked) {
+            simplePurchasedWines[wineId] = isChecked;
+            saveData();
+            
+            const itemElement = document.getElementById('simple_wine_' + wineId);
+            if (itemElement) {
+                if (isChecked) {
+                    itemElement.classList.add('checked');
+                    itemElement.querySelector('.simple-shopping-item-name').classList.add('checked');
+                } else {
+                    itemElement.classList.remove('checked');
+                    itemElement.querySelector('.simple-shopping-item-name').classList.remove('checked');
+                }
+            }
+            
+            generateSimpleShoppingList();
+        }
+
+        function markAllSimplePurchased() {
+            if (confirm('Czy na pewno chcesz oznaczyć wszystkie wina jako zakupione?')) {
+                const wineList = document.querySelectorAll('.simple-shopping-list-item');
+                wineList.forEach(item => {
+                    const wineId = item.id.replace('simple_wine_', '');
+                    simplePurchasedWines[wineId] = true;
+                });
+                saveData();
+                generateSimpleShoppingList();
+                alert('Wszystkie wina zostały oznaczone jako zakupione!');
+            }
+        }
+
+        function clearAllSimplePurchased() {
+            if (confirm('Czy na pewno chcesz wyczyścić wszystkie zaznaczenia?')) {
+                simplePurchasedWines = {};
+                saveData();
+                generateSimpleShoppingList();
+                alert('Wszystkie zaznaczenia zostały wyczyszczone!');
+            }
+        }
+
+        function printSimpleShoppingList() {
+            const listContent = document.getElementById('simpleShoppingListContent').innerHTML;
+            const statsContent = document.getElementById('simpleShoppingStats').innerHTML;
+            
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                <head>
+                    <title>Lista Zakupów Win</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; padding: 20px; }
+                        .simple-shopping-list-container { border: 2px solid #009246; border-radius: 8px; }
+                        .simple-shopping-list-item { display: flex; align-items: center; padding: 12px 15px; border-bottom: 1px solid #eee; }
+                        .simple-shopping-list-item.checked { background: #e8f5e8; opacity: 0.7; }
+                        .simple-shopping-item-name.checked { text-decoration: line-through; color: #888; }
+                        .simple-shopping-list-summary { background: linear-gradient(90deg, #009246 0%, #ffffff 50%, #ce2b37 100%); padding: 12px 15px; color: white; font-weight: bold; display: flex; justify-content: space-between; }
+                        .simple-shopping-stats { display: flex; justify-content: space-between; padding: 10px 15px; border: 2px solid #009246; border-radius: 8px; margin: 15px 0; }
+                        @media print {
+                            .no-print { display: none; }
+                        }
+                    </style>
+                </head>
+                <body>
+                    <h1 style="color: #009246; text-align: center;">📋 Lista Zakupów Win Włoskich</h1>
+                    <p style="text-align: center; color: #666;">Wygenerowano: ${new Date().toLocaleDateString('pl-PL')}</p>
+                    <div style="margin-bottom: 20px;">${statsContent}</div>
+                    <div>${listContent}</div>
+                    <div class="no-print" style="margin-top: 30px; text-align: center;">
+                        <button onclick="window.print()" style="padding: 10px 20px; background: #009246; color: white; border: none; border-radius: 5px; cursor: pointer;">Drukuj</button>
+                        <button onclick="window.close()" style="padding: 10px 20px; background: #ce2b37; color: white; border: none; border-radius: 5px; cursor: pointer; margin-left: 10px;">Zamknij</button>
+                    </div>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+        }
+
+        // KLIENCI
+        function addClient() {
+            const name = document.getElementById('clientName').value.trim();
+            const phone = document.getElementById('clientPhone').value.trim();
+            const city = document.getElementById('clientCity').value.trim();
+
+            if (!name) {
+                alert('Wprowadź nazwę klienta');
+                return;
+            }
+
+            clients.push({
+                id: Date.now(),
+                name: name,
+                phone: phone,
+                city: city
+            });
+
+            saveData();
+            displayClients();
+            updateClientSelects();
+            updateReportClientFilter();
+            
+            document.getElementById('clientName').value = '';
+            document.getElementById('clientPhone').value = '';
+            document.getElementById('clientCity').value = '';
+        }
+
+        function displayClients() {
+            const list = document.getElementById('clientsList');
+            if (clients.length === 0) {
+                list.innerHTML = '<div class="empty-state">Brak klientów. Dodaj pierwszego klienta.</div>';
+                return;
+            }
+
+            list.innerHTML = clients.map(client => {
+                if (client.email && !client.city) {
+                    client.city = client.email;
+                    delete client.email;
+                }
+                
+                return `
+                    <div class="list-item">
+                        <div class="list-item-info">
+                            <strong>${client.name || ''}</strong><br>
+                            ${client.phone ? `📞 ${client.phone}` : ''} 
+                            ${client.city ? `📍 ${client.city}` : ''}
+                        </div>
+                        <div class="list-item-actions">
+                            <button class="btn btn-edit" onclick="editClient(${client.id})">Edytuj</button>
+                            <button class="btn btn-delete" onclick="deleteClient(${client.id})">Usuń</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function editClient(id) {
+            const client = clients.find(c => c.id === id);
+            if (!client) return;
+
+            editingClientId = id;
+            document.getElementById('editClientName').value = client.name;
+            document.getElementById('editClientPhone').value = client.phone || '';
+            document.getElementById('editClientCity').value = client.city || '';
+            document.getElementById('editClientModal').classList.add('active');
+        }
+
+        function saveClientEdit() {
+            const client = clients.find(c => c.id === editingClientId);
+            if (!client) return;
+
+            client.name = document.getElementById('editClientName').value.trim();
+            client.phone = document.getElementById('editClientPhone').value.trim();
+            client.city = document.getElementById('editClientCity').value.trim();
+
+            saveData();
+            displayClients();
+            updateClientSelects();
+            updateReportClientFilter();
+            closeModal('editClientModal');
+        }
+
+        function deleteClient(id) {
+            if (confirm('Czy na pewno chcesz usunąć tego klienta?')) {
+                clients = clients.filter(c => c.id !== id);
+                saveData();
+                displayClients();
+                updateClientSelects();
+                updateReportClientFilter();
+            }
+        }
+
+        // WINA
+        function addWine() {
+            const name = document.getElementById('wineName').value.trim();
+            const producer = document.getElementById('wineProducer').value.trim();
+            const year = document.getElementById('wineYear').value.trim();
+            const price = document.getElementById('winePrice').value;
+            const priceType = document.getElementById('winePriceType').value;
+
+            if (!name) {
+                alert('Wprowadź nazwę wina');
+                return;
+            }
+
+            wines.push({
+                id: Date.now(),
+                name: name,
+                producer: producer,
+                year: year,
+                price: parseFloat(price) || 0,
+                priceType: priceType
+            });
+
+            saveData();
+            displayWines();
+            updateWineSelects();
+            
+            document.getElementById('wineName').value = '';
+            document.getElementById('wineProducer').value = '';
+            document.getElementById('wineYear').value = '';
+            document.getElementById('winePrice').value = '';
+            document.getElementById('winePriceType').value = 'bottle';
+        }
+
+        function displayWines() {
+            const list = document.getElementById('winesList');
+            if (wines.length === 0) {
+                list.innerHTML = '<div class="empty-state">Brak win. Dodaj pierwsze wino.</div>';
+                return;
+            }
+
+            list.innerHTML = wines.map(wine => {
+                if (!wine.priceType) {
+                    wine.priceType = 'bottle';
+                }
+                
+                const priceLabel = wine.priceType === 'carton' ? 'za karton (6 szt.)' : 'za butelkę';
+                
+                return `
+                    <div class="list-item">
+                        <div class="list-item-info">
+                            <strong>${wine.name}</strong><br>
+                            ${wine.producer ? `🏛️ ${wine.producer}` : ''} 
+                            ${wine.year ? `📅 ${wine.year}` : ''}<br>
+                            ${wine.price ? `💰 ${wine.price.toFixed(2)} PLN ${priceLabel}` : ''}
+                        </div>
+                        <div class="list-item-actions">
+                            <button class="btn btn-edit" onclick="editWine(${wine.id})">Edytuj</button>
+                            <button class="btn btn-delete" onclick="deleteWine(${wine.id})">Usuń</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function editWine(id) {
+            const wine = wines.find(w => w.id === id);
+            if (!wine) return;
+
+            editingWineId = id;
+            document.getElementById('editWineName').value = wine.name;
+            document.getElementById('editWineProducer').value = wine.producer;
+            document.getElementById('editWineYear').value = wine.year;
+            document.getElementById('editWinePrice').value = wine.price;
+            document.getElementById('editWinePriceType').value = wine.priceType || 'bottle';
+            document.getElementById('editWineModal').classList.add('active');
+        }
+
+        function saveWineEdit() {
+            const wine = wines.find(w => w.id === editingWineId);
+            if (!wine) return;
+
+            wine.name = document.getElementById('editWineName').value.trim();
+            wine.producer = document.getElementById('editWineProducer').value.trim();
+            wine.year = document.getElementById('editWineYear').value.trim();
+            wine.price = parseFloat(document.getElementById('editWinePrice').value) || 0;
+            wine.priceType = document.getElementById('editWinePriceType').value;
+
+            saveData();
+            displayWines();
+            updateWineSelects();
+            closeModal('editWineModal');
+        }
+
+        function deleteWine(id) {
+            if (confirm('Czy na pewno chcesz usunąć to wino?')) {
+                wines = wines.filter(w => w.id !== id);
+                saveData();
+                displayWines();
+                updateWineSelects();
+            }
+        }
+
+        // ZAMÓWIENIA
+        function updateClientSelects() {
+            const selects = [document.getElementById('orderClient')];
+            selects.forEach(select => {
+                const currentValue = select.value;
+                select.innerHTML = '<option value="">-- Wybierz klienta --</option>' +
+                    clients.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+                select.value = currentValue;
+            });
+        }
+
+        function updateWineSelects() {
+            const selects = [
+                document.getElementById('orderWine'),
+                document.getElementById('editOrderWine')
+            ];
+            selects.forEach(select => {
+                const currentValue = select.value;
+                select.innerHTML = '<option value="">-- Wybierz wino --</option>' +
+                    wines.map(w => `<option value="${w.id}">${w.name} (${w.producer})</option>`).join('');
+                select.value = currentValue;
+            });
+        }
+
+        function updateReportClientFilter() {
+            const select = document.getElementById('reportClientFilter');
+            const currentValue = select.value;
+            select.innerHTML = '<option value="all">Wszyscy klienci</option>' +
+                clients.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+            select.value = currentValue;
+        }
+
+        function addOrderItem() {
+            try {
+                const wineId = parseInt(document.getElementById('orderWine').value);
+                const bottles = parseInt(document.getElementById('orderBottles').value) || 0;
+                const cartons = parseInt(document.getElementById('orderCartons').value) || 0;
+
+                console.log('Dodawanie pozycji:', { wineId, bottles, cartons });
+
+                if (!wineId || isNaN(wineId)) {
+                    alert('Wybierz wino');
+                    return;
+                }
+
+                if (bottles === 0 && cartons === 0) {
+                    alert('Wprowadź ilość butelek lub kartonów');
+                    return;
+                }
+
+                const wine = wines.find(w => w.id === wineId);
+                if (!wine) {
+                    alert('Nie znaleziono wina');
+                    return;
+                }
+
+                const totalBottles = bottles + (cartons * 6);
+
+                currentOrderItems.push({
+                    wineId: wineId,
+                    wineName: wine.name,
+                    bottles: bottles,
+                    cartons: cartons,
+                    totalBottles: totalBottles,
+                    winePrice: wine.price,
+                    winePriceType: wine.priceType
+                });
+
+                console.log('Aktualne pozycje zamówienia:', currentOrderItems);
+
+                displayOrderItems();
+                document.getElementById('orderWine').value = '';
+                document.getElementById('orderBottles').value = '0';
+                document.getElementById('orderCartons').value = '0';
+            } catch (error) {
+                console.error('Błąd podczas dodawania pozycji:', error);
+                alert('Wystąpił błąd podczas dodawania pozycji: ' + error.message);
+            }
+        }
+
+        function displayOrderItems() {
+            const container = document.getElementById('orderItems');
+            
+            if (!container) {
+                console.error('Nie znaleziono kontenera orderItems');
+                return;
+            }
+            
+            if (!currentOrderItems || currentOrderItems.length === 0) {
+                container.innerHTML = '<div style="text-align: center; color: #999;">Brak pozycji</div>';
+                const totalEl = document.getElementById('totalQuantity');
+                if (totalEl) totalEl.textContent = '';
+                return;
+            }
+
+            try {
+                const totalBottles = currentOrderItems.reduce((sum, item) => {
+                    return sum + (item.totalBottles || 0);
+                }, 0);
+                
+                const totalCartons = Math.floor(totalBottles / 6);
+                const remainingBottles = totalBottles % 6;
+
+                container.innerHTML = currentOrderItems.map((item, index) => `
+                    <div class="order-item">
+                        <div>
+                            <strong>${item.wineName || 'Nieznane wino'}</strong><br>
+                            <small>Butelki: ${item.bottles || 0} | Kartony: ${item.cartons || 0} | Razem: ${item.totalBottles || 0} but.</small>
+                        </div>
+                        <button class="btn btn-delete" onclick="removeOrderItem(${index})">Usuń</button>
+                    </div>
+                `).join('');
+
+                const totalEl = document.getElementById('totalQuantity');
+                if (totalEl) {
+                    totalEl.textContent = `Suma: ${totalBottles} but. (${totalCartons} kart. + ${remainingBottles} but.)`;
+                }
+            } catch (error) {
+                console.error('Błąd w displayOrderItems:', error);
+                container.innerHTML = '<div style="text-align: center; color: red;">Błąd wyświetlania pozycji</div>';
+            }
+        }
+
+        function removeOrderItem(index) {
+            currentOrderItems.splice(index, 1);
+            displayOrderItems();
+        }
+
+        function saveOrder() {
+            try {
+                const clientId = parseInt(document.getElementById('orderClient').value);
+                const date = document.getElementById('orderDate').value;
+
+                console.log('Zapisywanie zamówienia:', { clientId, date, items: currentOrderItems });
+
+                if (!clientId || isNaN(clientId)) {
+                    alert('Wybierz klienta');
+                    return;
+                }
+
+                if (!date) {
+                    alert('Wybierz datę zamówienia');
+                    return;
+                }
+
+                if (!currentOrderItems || currentOrderItems.length === 0) {
+                    alert('Dodaj przynajmniej jedną pozycję do zamówienia');
+                    return;
+                }
+
+                const client = clients.find(c => c.id === clientId);
+                if (!client) {
+                    alert('Nie znaleziono klienta');
+                    return;
+                }
+
+                let totalValue = 0;
+                currentOrderItems.forEach(item => {
+                    const wine = wines.find(w => w.id === item.wineId);
+                    if (wine) {
+                        if (wine.priceType === 'bottle') {
+                            totalValue += item.totalBottles * wine.price;
+                        } else if (wine.priceType === 'carton') {
+                            totalValue += (item.cartons * wine.price) + (item.bottles * (wine.price / 6));
+                        }
+                    }
+                });
+
+                const newOrder = {
+                    id: Date.now(),
+                    clientId: clientId,
+                    clientName: client.name,
+                    date: date,
+                    items: JSON.parse(JSON.stringify(currentOrderItems)),
+                    totalValue: totalValue
+                };
+
+                console.log('Nowe zamówienie:', newOrder);
+
+                orders.push(newOrder);
+                console.log('Wszystkie zamówienia:', orders);
+                
+                saveData();
+                
+                currentOrderItems = [];
+                displayOrderItems();
+                document.getElementById('orderClient').value = '';
+                document.getElementById('orderDate').valueAsDate = new Date();
+                document.getElementById('orderWine').value = '';
+                document.getElementById('orderBottles').value = '0';
+                document.getElementById('orderCartons').value = '0';
+                document.getElementById('totalQuantity').textContent = '';
+                
+                displayOrders();
+                
+                alert('Zamówienie zapisane pomyślnie! Ilość zamówień: ' + orders.length);
+            } catch (error) {
+                console.error('Błąd podczas zapisywania zamówienia:', error);
+                alert('Wystąpił błąd podczas zapisywania zamówienia: ' + error.message);
+            }
+        }
+
+        function displayOrders() {
+            const list = document.getElementById('ordersList');
+            if (orders.length === 0) {
+                list.innerHTML = '<div class="empty-state">Brak zamówień. Utwórz pierwsze zamówienie.</div>';
+                return;
+            }
+
+            list.innerHTML = orders.sort((a, b) => new Date(b.date) - new Date(a.date)).map(order => {
+                const totalBottles = order.items.reduce((sum, item) => sum + item.totalBottles, 0);
+                return `
+                    <div class="list-item" style="border-left-color: #ce2b37;">
+                        <div class="list-item-info">
+                            <strong>🧾 Zamówienie #${order.id}</strong><br>
+                            👤 ${order.clientName} | 📅 ${order.date}<br>
+                            <small>Pozycji: ${order.items.length} | Butelek: ${totalBottles} | Wartość: ${order.totalValue ? order.totalValue.toFixed(2) + ' PLN' : 'Brak danych'}</small>
+                        </div>
+                        <div class="list-item-actions">
+                            <button class="btn btn-edit" onclick="editOrder(${order.id})">Edytuj</button>
+                            <button class="btn btn-delete" onclick="deleteOrder(${order.id})">Usuń</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function editOrder(id) {
+            const order = orders.find(o => o.id === id);
+            if (!order) return;
+
+            editingOrderId = id;
+            editOrderItems = [...order.items];
+            
+            document.getElementById('editOrderClient').value = order.clientName;
+            document.getElementById('editOrderDate').value = order.date;
+            displayEditOrderItems();
+            document.getElementById('editOrderModal').classList.add('active');
+        }
+
+        function displayEditOrderItems() {
+            const container = document.getElementById('editOrderItems');
+            if (editOrderItems.length === 0) {
+                container.innerHTML = '<div style="text-align: center; color: #999;">Brak pozycji</div>';
+                return;
+            }
+
+            container.innerHTML = editOrderItems.map((item, index) => `
+                <div class="order-item">
+                    <div>
+                        <strong>${item.wineName}</strong><br>
+                        <small>Butelki: ${item.bottles} | Kartony: ${item.cartons} | Razem: ${item.totalBottles} but.</small>
+                    </div>
+                    <button class="btn btn-delete" onclick="removeEditOrderItem(${index})">Usuń</button>
+                </div>
+            `).join('');
+        }
+
+        function addEditOrderItem() {
+            const wineId = parseInt(document.getElementById('editOrderWine').value);
+            const bottles = parseInt(document.getElementById('editOrderBottles').value) || 0;
+            const cartons = parseInt(document.getElementById('editOrderCartons').value) || 0;
+
+            if (!wineId) {
+                alert('Wybierz wino');
+                return;
+            }
+
+            if (bottles === 0 && cartons === 0) {
+                alert('Wprowadź ilość butelek lub kartonów');
+                return;
+            }
+
+            const wine = wines.find(w => w.id === wineId);
+            const totalBottles = bottles + (cartons * 6);
+
+            editOrderItems.push({
+                wineId: wineId,
+                wineName: wine.name,
+                bottles: bottles,
+                cartons: cartons,
+                totalBottles: totalBottles,
+                winePrice: wine.price,
+                winePriceType: wine.priceType
+            });
+
+            displayEditOrderItems();
+            document.getElementById('editOrderWine').value = '';
+            document.getElementById('editOrderBottles').value = '0';
+            document.getElementById('editOrderCartons').value = '0';
+        }
+
+        function removeEditOrderItem(index) {
+            editOrderItems.splice(index, 1);
+            displayEditOrderItems();
+        }
+
+        function saveOrderEdit() {
+            const order = orders.find(o => o.id === editingOrderId);
+            if (!order) return;
+
+            if (editOrderItems.length === 0) {
+                alert('Zamówienie musi mieć przynajmniej jedną pozycję');
+                return;
+            }
+
+            let totalValue = 0;
+            editOrderItems.forEach(item => {
+                const wine = wines.find(w => w.id === item.wineId);
+                if (wine) {
+                    if (wine.priceType === 'bottle') {
+                        totalValue += item.totalBottles * wine.price;
+                    } else if (wine.priceType === 'carton') {
+                        totalValue += (item.cartons * wine.price) + (item.bottles * (wine.price / 6));
+                    }
+                }
+            });
+
+            order.date = document.getElementById('editOrderDate').value;
+            order.items = [...editOrderItems];
+            order.totalValue = totalValue;
+
+            saveData();
+            displayOrders();
+            closeModal('editOrderModal');
+            alert('Zamówienie zaktualizowane!');
+        }
+
+        function deleteOrder(id) {
+            if (confirm('Czy na pewno chcesz usunąć to zamówienie?')) {
+                orders = orders.filter(o => o.id !== id);
+                saveData();
+                displayOrders();
+            }
+        }
+
+        // RAPORTY - ZMODYFIKOWANA WERSJA Z CENAMI
+        function generateReport() {
+            const selectedClientId = document.getElementById('reportClientFilter').value;
+            const sortBy = document.getElementById('reportSortBy').value;
+            
+            let filteredOrders = orders;
+            
+            if (selectedClientId !== 'all') {
+                filteredOrders = orders.filter(order => order.clientId == selectedClientId);
+            }
+
+            if (filteredOrders.length === 0) {
+                const clientName = selectedClientId === 'all' 
+                    ? 'wszystkich klientów' 
+                    : clients.find(c => c.id == selectedClientId)?.name || 'wybranego klienta';
+                alert(`Brak zamówień dla ${clientName} do wygenerowania raportu`);
+                return;
+            }
+
+            const wineReport = {};
+            let totalOrderValue = 0;
+
+            filteredOrders.forEach(order => {
+                if (order.totalValue) {
+                    totalOrderValue += order.totalValue;
+                }
+
+                order.items.forEach(item => {
+                    if (!wineReport[item.wineId]) {
+                        wineReport[item.wineId] = {
+                            name: item.wineName,
+                            totalBottles: 0,
+                            totalCartons: 0,
+                            prices: []
+                        };
+                    }
+                    
+                    wineReport[item.wineId].totalBottles += item.totalBottles;
+                    
+                    if (item.cartons > 0) {
+                        wineReport[item.wineId].prices.push({
+                            type: 'karton',
+                            price: item.winePrice,
+                            quantity: item.cartons
+                        });
+                    }
+                    
+                    if (item.bottles > 0) {
+                        let bottlePrice = item.winePrice;
+                        if (item.winePriceType === 'carton') {
+                            bottlePrice = item.winePrice / 6;
+                        }
+                        wineReport[item.wineId].prices.push({
+                            type: 'butelka',
+                            price: bottlePrice,
+                            quantity: item.bottles
+                        });
+                    }
+                });
+            });
+
+            Object.keys(wineReport).forEach(wineId => {
+                const total = wineReport[wineId].totalBottles;
+                wineReport[wineId].totalCartons = Math.floor(total / 6);
+                wineReport[wineId].remainingBottles = total % 6;
+                
+                const uniquePrices = {};
+                wineReport[wineId].prices.forEach(priceInfo => {
+                    const key = `${priceInfo.type}_${priceInfo.price.toFixed(2)}`;
+                    if (!uniquePrices[key]) {
+                        uniquePrices[key] = {
+                            type: priceInfo.type,
+                            price: priceInfo.price,
+                            quantity: 0
+                        };
+                    }
+                    uniquePrices[key].quantity += priceInfo.quantity;
+                });
+                wineReport[wineId].uniquePrices = Object.values(uniquePrices);
+            });
+
+            let sortedWines = Object.values(wineReport);
+            
+            switch(sortBy) {
+                case 'wineName':
+                    sortedWines.sort((a, b) => a.name.localeCompare(b.name, 'pl'));
+                    break;
+                case 'totalBottles':
+                    sortedWines.sort((a, b) => b.totalBottles - a.totalBottles);
+                    break;
+                case 'clientName':
+                    sortedWines.sort((a, b) => a.name.localeCompare(b.name, 'pl'));
+                    break;
+            }
+
+            const clientName = selectedClientId === 'all' 
+                ? 'Wszyscy klienci' 
+                : clients.find(c => c.id == selectedClientId)?.name || 'Nieznany klient';
+
+            const priceColumnHeader = selectedClientId === 'all' ? 'Klienci' : 'Ceny';
+
+            let reportHtml = `
+                <div class="report-section">
+                    <div class="report-header">
+                        🍷 RAPORT ZAMÓWIEŃ WIN WŁOSKICH 🇮🇹
+                    </div>
+                    <div style="padding: 20px; background: white;">
+                        <div style="text-align: center; margin-bottom: 20px; color: #666;">
+                            Data wygenerowania: ${new Date().toLocaleDateString('pl-PL')}<br>
+                            ${selectedClientId === 'all' ? 'Wszyscy klienci' : 'Klient: ' + clientName}<br>
+                            Liczba zamówień: ${filteredOrders.length}<br>
+                            Liczba różnych win: ${sortedWines.length}
+            `;
+
+            if (selectedClientId !== 'all') {
+                reportHtml += `
+                            <div class="value-highlight">
+                                Łączna wartość zamówień: ${totalOrderValue.toFixed(2)} PLN
+                            </div>
+                `;
+            }
+
+            reportHtml += `
+                        </div>
+                        <div style="border: 2px solid #009246; border-radius: 8px; overflow: hidden;">
+                            <div style="background: linear-gradient(90deg, #009246 0%, #ffffff 50%, #ce2b37 100%); padding: 10px; font-weight: bold; display: grid; grid-template-columns: 3fr 1fr 1fr 2fr;">
+                                <div>Nazwa Wina</div>
+                                <div style="text-align: center;">Butelki</div>
+                                <div style="text-align: center;">Kartony</div>
+                                <div style="text-align: center;">${priceColumnHeader}</div>
+                            </div>
+                            ${sortedWines.map((wine, index) => {
+                                let priceColumn = '';
+                                
+                                if (selectedClientId === 'all') {
+                                    if (wine.uniquePrices && wine.uniquePrices.length > 0) {
+                                        priceColumn = wine.uniquePrices.map(p => 
+                                            `${p.quantity} ${p.type}(y) × ${p.price.toFixed(2)} PLN`
+                                        ).join('<br>');
+                                    } else {
+                                        priceColumn = 'Brak danych';
+                                    }
+                                } else {
+                                    if (wine.uniquePrices && wine.uniquePrices.length > 0) {
+                                        priceColumn = wine.uniquePrices.map(p => 
+                                            `${p.price.toFixed(2)} PLN/${p.type === 'karton' ? 'karton' : 'szt'}`
+                                        ).join('<br>');
+                                    } else {
+                                        priceColumn = 'Brak danych';
+                                    }
+                                }
+                                
+                                return `
+                                <div class="report-item" style="background: ${index % 2 === 0 ? 'white' : '#f9f9f9'}; display: grid; grid-template-columns: 3fr 1fr 1fr 2fr;">
+                                    <div><strong>${wine.name}</strong></div>
+                                    <div style="text-align: center;">${wine.totalBottles}</div>
+                                    <div style="text-align: center;">${wine.totalCartons}${wine.remainingBottles > 0 ? ` + ${wine.remainingBottles} but.` : ''}</div>
+                                    <div style="text-align: center; font-size: 12px;">${priceColumn}</div>
+                                </div>
+                            `}).join('')}
+                            <div style="background: #009246; color: white; padding: 15px; font-weight: bold; display: grid; grid-template-columns: 3fr 1fr 1fr 2fr;">
+                                <div>SUMA CAŁKOWITA:</div>
+                                <div style="text-align: center;">${sortedWines.reduce((sum, w) => sum + w.totalBottles, 0)}</div>
+                                <div style="text-align: center;">${sortedWines.reduce((sum, w) => sum + w.totalCartons, 0)} kart.</div>
+                                <div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('reportContent').innerHTML = reportHtml;
+        }
+
+        // MODALNE
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Zamykanie modala po kliknięciu poza nim
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+
+        // Aktualizacja wyświetlania sumy przy zmianie ilości
+        document.getElementById('orderBottles').addEventListener('input', updateCurrentTotal);
+        document.getElementById('orderCartons').addEventListener('input', updateCurrentTotal);
+
+        function updateCurrentTotal() {
+            const bottles = parseInt(document.getElementById('orderBottles').value) || 0;
+            const cartons = parseInt(document.getElementById('orderCartons').value) || 0;
+            const total = bottles + (cartons * 6);
+            
+            if (total > 0) {
+                document.getElementById('totalQuantity').textContent = 
+                    `Dodajesz: ${total} but. (${cartons} kart. + ${bottles} but.)`;
+            }
+        }
+
+        // Ustawienie dzisiejszej daty jako domyślnej
+        document.getElementById('orderDate').valueAsDate = new Date();
+
+        // Inicjalizacja przy załadowaniu
+        window.addEventListener('load', loadData);
+
+        // Obsługa PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('data:text/javascript;base64,c2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZnVuY3Rpb24oZSkge30pOw==')
+                    .catch(() => {});
+            });
+        }
+
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+        });
+    </script>
+</body>
+</html>
